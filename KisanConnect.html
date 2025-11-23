@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>किसान Direct - Farmer Direct-to-Consumer Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 95vw;
+            height: 95vh;
+            max-width: 1200px;
+            max-height: 675px;
+            background: white;
+            border-radius: 12px;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide Styling */
+        .slide h1 {
+            font-size: 3.5rem;
+            color: #2D5016;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            color: #2D5016;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .slide p {
+            font-size: 1.3rem;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.8rem;
+            color: #52B788;
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        .slide-tagline {
+            font-size: 1.4rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        /* Title Slide */
+        .slide-title {
+            text-align: center;
+            background: linear-gradient(135deg, #2D5016 0%, #52B788 100%);
+            color: white;
+        }
+
+        .slide-title h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 30px;
+        }
+
+        .slide-title .slide-tagline {
+            color: #E8F5E9;
+            font-size: 1.5rem;
+        }
+
+        /* Content Slides */
+        .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .slide-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-right {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            font-size: 3rem;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-centered {
+            text-align: center;
+        }
+
+        .slide-centered h2 {
+            margin-top: 0;
+        }
+
+        /* Price Tags */
+        .price-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .price-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #2D5016;
+        }
+
+        .price-item-name {
+            font-weight: bold;
+            color: #2D5016;
+            font-size: 1rem;
+        }
+
+        .price-item-price {
+            color: #FFB703;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* City Badges */
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .city-badge {
+            background: #2D5016;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Payment Methods */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-item {
+            background: #E8F5E9;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #52B788;
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #2D5016;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #52B788;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 1.2rem;
+            color: white;
+            background: #2D5016;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px;
+            }
+
+            .slide h1 {
+                font-size: 2rem;
+            }
+
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+
+            .slide p {
+                font-size: 1rem;
+            }
+
+            .slide-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .slide-right {
+                min-height: 200px;
+                font-size: 2rem;
+            }
+
+            .price-list, .cities-grid, .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title Slide -->
+        <div class="slide slide-title active">
+            <h1>🌾 किसान Direct</h1>
+            <p class="slide-tagline">भारत से ताजी फसल सीधे आपके घर तक</p>
+            <p class="slide-tagline">Fresh Harvest from Indian Farms, Directly to Your Home</p>
+        </div>
+
+        <!-- Slide 2: Homepage -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Homepage</h2>
+                <p>Main landing page with farm story, hero banner, product showcase</p>
+            </div>
+            <div class="slide-right">🏠</div>
+        </div>
+
+        <!-- Slide 3: Product Catalog -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Product Catalog Page</h2>
+                <p>Browse all available products with filters and search functionality</p>
+                <p style="font-size: 1rem; color: #FFB703;">Vegetables, Fruits, Pulses, Spices, Dairy Products</p>
+            </div>
+            <div class="slide-right">📦</div>
+        </div>
+
+        <!-- Slide 4: Product Detail Page -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Product Detail Page</h2>
+                <p>Individual product information with images, pricing, and customer reviews</p>
+                <p style="font-size: 1rem; color: #FFB703;">Description • Farmer Info • Storage Tips • Reviews</p>
+            </div>
+            <div class="slide-right">🔍</div>
+        </div>
+
+        <!-- Slide 5: Shopping Cart -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Shopping Cart Page</h2>
+                <p>Review items, adjust quantities, apply promo codes, proceed to checkout</p>
+                <p style="font-size: 1rem; color: #FFB703;">Real-time pricing • GST Calculation • Free Delivery</p>
+            </div>
+            <div class="slide-right">🛒</div>
+        </div>
+
+        <!-- Slide 6: Subscription Plans -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Subscription Plans</h2>
+                <p>Weekly delivery boxes with customizable contents</p>
+                <div class="price-list">
+                    <div class="price-item">
+                        <div class="price-item-name">साप्ताहिक सब्जी बॉक्स</div>
+                        <div class="price-item-price">₹600/week</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="price-item-name">प्रीमियम किसान बॉक्स</div>
+                        <div class="price-item-price">₹1200/week</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-right">📦</div>
+        </div>
+
+        <!-- Slide 7: About Us -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>About Us Page</h2>
+                <p>Farm story, values, farming practices, certifications, team information</p>
+                <p style="font-size: 1rem; color: #FFB703;">500+ Farmers • 50,000+ Customers • 8 Cities</p>
+            </div>
+            <div class="slide-right">👨‍🌾</div>
+        </div>
+
+        <!-- Slide 8: Blog & News -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Blog & News Page</h2>
+                <p>Seasonal updates, farming tips, recipes, customer stories</p>
+                <p style="font-size: 1rem; color: #FFB703;">खरीफ फसल • रबी फसल • स्वास्थ्य लाभ • किसान कहानियां</p>
+            </div>
+            <div class="slide-right">📰</div>
+        </div>
+
+        <!-- Slide 9: User Account -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>User Account Page</h2>
+                <p>Profile, order history, saved addresses, wishlist, communication preferences</p>
+                <p style="font-size: 1rem; color: #FFB703;">Order Tracking • Address Management • Subscriptions</p>
+            </div>
+            <div class="slide-right">👤</div>
+        </div>
+
+        <!-- Slide 10: Wholesale/B2B -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Wholesale Orders Page</h2>
+                <p>Volume-based pricing for restaurants, hotels, and retailers</p>
+                <p style="font-size: 1rem; color: #FFB703;">Bulk Pricing • Custom Orders • Dedicated Manager</p>
+            </div>
+            <div class="slide-right">🏢</div>
+        </div>
+
+        <!-- Slide 11: FAQ Page -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>FAQ Page</h2>
+                <p>Common customer questions about shipping, returns, payment, pickup</p>
+                <p style="font-size: 1rem; color: #FFB703;">24-48 घंटे डिलीवरी • कोई छिपे शुल्क नहीं • 100% गारंटी</p>
+            </div>
+            <div class="slide-right">❓</div>
+        </div>
+
+        <!-- Slide 12: Contact Us -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Contact Us Page</h2>
+                <p>Contact form, phone, email, physical address, delivery zones map</p>
+                <div class="cities-grid">
+                    <div class="city-badge">Delhi NCR</div>
+                    <div class="city-badge">Mumbai</div>
+                    <div class="city-badge">Bangalore</div>
+                    <div class="city-badge">Pune</div>
+                </div>
+            </div>
+            <div class="slide-right">📞</div>
+        </div>
+
+        <!-- Slide 13: Checkout Page -->
+        <div class="slide">
+            <div class="slide-left">
+                <h2>Checkout Page</h2>
+                <p>Shipping address, payment method selection, order review, secure checkout</p>
+                <div class="payment-grid">
+                    <div class="payment-item">💳 UPI</div>
+                    <div class="payment-item">💳 Debit Card</div>
+                    <div class="payment-item">🏦 Net Banking</div>
+                    <div class="payment-item">💵 Cash on Delivery</div>
+                </div>
+            </div>
+            <div class="slide-right">💰</div>
+        </div>
+
+        <!-- Slide 14: Thank You Slide -->
+        <div class="slide slide-title">
+            <h1>Complete Platform Overview</h1>
+            <p class="slide-tagline">किसान Direct - Farmer Direct-to-Consumer E-Commerce Platform</p>
+            <p style="font-size: 1.3rem; color: #E8F5E9; margin-top: 40px;">✅ 13 Fully Functional Pages</p>
+            <p style="font-size: 1.3rem; color: #E8F5E9;">✅ Indian Agricultural Products & Pricing</p>
+            <p style="font-size: 1.3rem; color: #E8F5E9;">✅ Complete E-Commerce Functionality</p>
+            <p style="font-size: 1.2rem; color: #FFB703; margin-top: 40px;">Ready to Live on Web! 🚀</p>
+        </div>
+    </div>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">14</span>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button id="prevBtn" onclick="previousSlide()">← Previous</button>
+        <button id="nextBtn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            // Loop around
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            }
+            if (n < 0) {
+                currentSlide = 0;
+            }
+
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            // Show current slide
+            slides[currentSlide].classList.add('active');
+
+            // Update counter
+            document.getElementById('current').textContent = currentSlide + 1;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Initialize
+        document.getElementById('total').textContent = totalSlides;
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
